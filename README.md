@@ -2,8 +2,8 @@
 
 **A cross-lingual study of English and Japanese Amazon reviews with `BAAI/bge-reranker-v2-m3`**
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/naheean/eng-vs-ja-reviews/blob/main/notebooks/en-vs-jp-review.ipynb)
-[![Open in Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://kaggle.com/kernels/welcome?src=https://github.com/naheean/eng-vs-ja-reviews/blob/main/notebooks/en-vs-jp-review.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/naheean/eng-vs-ja-reviews/blob/main/notebook/project.ipynb)
+[![Open in Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://kaggle.com/kernels/welcome?src=https://github.com/naheean/eng-vs-ja-reviews/blob/main/notebook/project.ipynb)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -56,8 +56,8 @@ cross-lingual transfer.
 > gated model and no Hugging Face token was set. Add `HF_TOKEN` (see [How to run](#how-to-run)) to include it.
 
 <p align="center">
-  <img src="figures/05_rating_difference.png" width="48%" alt="Rating difference between similar reviews">
-  <img src="figures/11_all_models_macro_f1.png" width="48%" alt="Macro-F1 of all models">
+  <img src="results/figures/05_rating_difference.png" width="48%" alt="Rating difference between similar reviews">
+  <img src="results/figures/11_all_models_macro_f1.png" width="48%" alt="Macro-F1 of all models">
 </p>
 
 ## Method
@@ -76,24 +76,19 @@ cross-lingual transfer.
 
 ```
 eng-vs-ja-reviews/
-├── notebooks/
-│   └── en-vs-jp-review.ipynb    # main deliverable — full analysis with outputs (Sections 0–11)
-├── src/review_ratings/          # the notebook's functions as an importable package
-│   ├── config.py                #   default settings, model and dataset names
-│   ├── data.py                  #   download, loading, stratified sampling, star → sentiment
-│   ├── models.py                #   model download/loading, embeddings, reranker scores
-│   ├── matching.py              #   shortlist, pair scoring, best matches, threshold
-│   ├── stats_tests.py           #   Wilcoxon / sign test / bootstrap CI, robustness table
-│   ├── classification.py        #   label sets, reranker and LLM zero-shot classifiers
-│   ├── finetune.py              #   training pairs and fine-tuning loop
-│   └── utils.py                 #   progress printing, caching, GPU helpers
+├── README.md                    # this file: question, method, results, how to run
+├── requirements.txt             # Python packages
+├── notebook/
+│   └── project.ipynb            # main deliverable: full analysis with all outputs (Sections 0–11)
+├── results/
+│   ├── figures/                 # the 11 charts produced by the notebook
+│   ├── evaluation.csv           # accuracy and macro-F1 of every model, English and Japanese
+│   ├── hypothesis_tests.csv     # Wilcoxon / sign test / bootstrap CI at each similarity threshold
+│   └── README.md                # what each results file contains
+├── src/review_ratings/          # the notebook's functions as an importable Python package
 ├── tests/test_core.py           # CPU-only unit tests (no model download needed)
-├── figures/                     # charts exported from the notebook
-├── results/                     # CSV outputs of the notebook (see results/README.md)
-├── requirements.txt
 ├── pyproject.toml
-├── LICENSE
-└── README.md
+└── LICENSE
 ```
 
 The notebook is **self-contained**, so it runs on Kaggle or Colab without cloning this repository.
@@ -105,7 +100,7 @@ The notebook is **self-contained**, so it runs on Kaggle or Colab without clonin
 45–60 minutes, most of it fine-tuning (~23 min) and model scoring (~5 min); downloads are ~18 GB.
 
 ### Kaggle (recommended)
-1. Open the notebook with the **Open in Kaggle** badge above, or upload `notebooks/en-vs-jp-review.ipynb`.
+1. Open the notebook with the **Open in Kaggle** badge above, or upload `notebook/project.ipynb`.
 2. Settings → **Accelerator: GPU T4**, **Internet: on**.
 3. *(Optional, for Llama 3.2)* accept the license on the
    [model page](https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct), then Add-ons → Secrets → add `HF_TOKEN`.
@@ -120,7 +115,7 @@ Results are saved to `review_project/` in the working folder.
 git clone https://github.com/naheean/eng-vs-ja-reviews.git
 cd eng-vs-ja-reviews
 pip install -r requirements.txt
-jupyter notebook notebooks/en-vs-jp-review.ipynb
+jupyter notebook notebook/project.ipynb
 ```
 
 ### Settings

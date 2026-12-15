@@ -1,0 +1,9 @@
+task,model,setting,language,test_reviews,accuracy,macro_f1
+sentiment (3 classes),bge-reranker-v2-m3,zero-shot (label set EN-2 chosen on validation),English,1000,0.685,0.623
+sentiment (3 classes),bge-reranker-v2-m3,zero-shot (label set EN-2 chosen on validation),Japanese,1000,0.654,0.590
+sentiment (3 classes),Qwen2.5-3B-Instruct,zero-shot (one English instruction),English,1000,0.706,0.553
+sentiment (3 classes),Qwen2.5-3B-Instruct,zero-shot (one English instruction),Japanese,1000,0.648,0.547
+sentiment (3 classes),bge-reranker-v2-m3,before fine-tuning (label set EN-1),English,1000,0.721,0.541
+sentiment (3 classes),bge-reranker-v2-m3,before fine-tuning (label set EN-1),Japanese,1000,0.684,0.518
+sentiment (3 classes),bge-reranker-v2-m3,fine-tuned on 10000 English train reviews (label set EN-1),English,1000,0.808,0.759
+sentiment (3 classes),bge-reranker-v2-m3,fine-tuned on 10000 English train reviews (label set EN-1),Japanese,1000,0.768,0.727

@@ -1,0 +1,7 @@
+similarity_threshold,pairs,pairs_with_different_ratings,mean_difference_ja_minus_en,wilcoxon_p,sign_test_p,ci95_low,ci95_high,bootstrap_samples,decision_at_alpha_0.05
+0.70 (primary),1035,575,-0.0135,0.2646,0.2782,-0.0831,0.0551,5000,do not reject H0
+0.5,1564,882,-0.0499,0.0172,0.0168,-0.1055,0.0064,2000,reject H0
+0.6,1302,719,-0.0284,0.1081,0.1357,-0.0891,0.0315,2000,do not reject H0
+0.7,1035,575,-0.0135,0.2646,0.2782,-0.0860,0.0570,2000,do not reject H0
+0.8,802,452,-0.0100,0.3431,0.2396,-0.0911,0.0686,2000,do not reject H0
+0.9,482,272,0.0145,0.6633,0.4306,-0.0913,0.1245,2000,do not reject H0
