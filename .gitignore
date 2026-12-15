@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Large files created by the notebook (models ~18 GB, raw data, caches)
+review_project/
+data/raw/
+models/
+cache/
+finetuned/
+*.safetensors
+*.bin
+*.npy
+*.parquet
+
+# Secrets
+.env
+*.token
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
